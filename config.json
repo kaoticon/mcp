@@ -1,0 +1,7 @@
+{
+  "mcpUrl": "https://kaoticon.com/mcp",
+  "clientMetadataUrl": "https://kaoticon.com/oauth/clients/kaoticon-mcp.json",
+  "callbackHost": "127.0.0.1",
+  "callbackPort": 38741,
+  "callbackTimeoutMs": 300000
+}

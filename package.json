@@ -1,0 +1,43 @@
+{
+  "name": "@kaoticon/mcp",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": false,
+  "description": "Kaoticon MCP stdio bridge for Lintel, QLens, and Portico",
+  "homepage": "https://kaoticon.com/products/lintel/",
+  "mcpName": "com.kaoticon/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaoticon/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kaoticon/mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "kaoticon-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "oauth.mjs",
+    "config.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "env-paths": "^4.0.0"
+  },
+  "devDependencies": {
+    "zod": "^4.6.7"
+  }
+}

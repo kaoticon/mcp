@@ -1,0 +1,41 @@
+name: Publish @kaoticon/mcp
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+      - name: Verify release tag matches package metadata
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const tagVersion = process.env.TAG_NAME.replace(/^v/, "");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const registry = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            if (pkg.version !== tagVersion) {
+              throw new Error(`Tag version ${tagVersion} does not match package.json ${pkg.version}`);
+            }
+            if (registry.version !== tagVersion || registry.packages?.[0]?.version !== tagVersion) {
+              throw new Error(`Tag version ${tagVersion} does not match server.json version`);
+            }
+          '
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm publish --provenance --access public
