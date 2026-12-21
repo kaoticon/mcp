@@ -1,13 +1,30 @@
-# `@kaoticon/mcp`
+<p align="center">
+  <a href="https://kaoticon.com/products/lintel/">
+    <img src="https://kaoticon.com/kaoticon-logo.svg" alt="Kaoticon" width="248" height="75" />
+  </a>
+</p>
 
-Kaoticon MCP stdio bridge for **Lintel**, **QLens**, and **Portico**.
+<h1 align="center">@kaoticon/mcp</h1>
+
+<p align="center">
+  <strong>Kaoticon MCP stdio bridge for Lintel, QLens, and Portico.</strong><br />
+  Post-quantum readiness, cryptographic discovery, and TLS audits directly inside AI coding agents.
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@kaoticon/mcp"><img src="https://img.shields.io/npm/v/%40kaoticon%2Fmcp?color=005cff&label=npm" alt="npm version" /></a>
+  <a href="https://github.com/kaoticon/mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-071e50" alt="Apache-2.0 License" /></a>
+  <a href="https://kaoticon.com/docs/lintel/"><img src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20Stdio-005cff" alt="MCP Transport" /></a>
+</p>
+
+---
 
 Connects local stdio-only coding agents to Kaoticon's hosted MCP server (`https://kaoticon.com/mcp`) using either:
 
 - **OAuth 2.1 + Passkey sign-in (default)** — opens your browser once, binds tokens to your chosen Kaoticon organization and scopes (`lintel:read`, `lintel:scan`, `portico:check`, `offline_access`), and persists credentials locally with `0600` file permissions.
 - **Organization API key (`KAOTICON_API_KEY`)** — static `Bearer` authentication for CI, headless machines, or scripted runs.
 
-Learn more and view live plans, quotas, and AI agent docs at [https://kaoticon.com/products/lintel/](https://kaoticon.com/products/lintel/).
+Learn more and view live plans, quotas, and AI agent docs at [kaoticon.com/products/lintel/](https://kaoticon.com/products/lintel/) and [kaoticon.com/docs/](https://kaoticon.com/docs/).
 
 ---
 
@@ -18,6 +35,21 @@ Print interactive setup snippets for every supported client at any time:
 ```bash
 npx -y @kaoticon/mcp@latest --setup-help
 ```
+
+---
+
+## Available MCP tools
+
+| Tool | Scope | Purpose |
+|---|---|---|
+| `kaoticon_whoami` | Public / Org | Inspect active identity, organization, and scan quota |
+| `kaoticon_list_connections` | Org | List connected GitHub installations and accessible repositories |
+| `lintel_scan_repo` | Public / Org | Start or resume a **QLens** cryptographic scan on a repository |
+| `lintel_get_run` | Public / Org | Poll run progress, summary findings, code excerpts, and share links |
+| `lintel_run_action` | Org | Generate fixes, policy gate evaluations, offline manifests, or exports |
+| `lintel_get_action_artifact` | Org | Retrieve generated remediation diffs, exports, or policy reports |
+| `lintel_compare_runs` | Public / Org | Diff cryptographic readiness findings between two Lintel runs |
+| `portico_check_endpoint` | Public / Org | Audit a live HTTPS endpoint for TLS 1.3 and hybrid ML-KEM readiness |
 
 ---
 
@@ -152,3 +184,15 @@ Set `KAOTICON_API_KEY=lnt_...` to send `Authorization: Bearer <key>` directly on
 - `kaoticon-mcp --setup-help` — Print client setup snippets and exit
 - `kaoticon-mcp --version` — Print package version and exit
 - `kaoticon-mcp --help` — Print CLI usage and environment variables
+
+---
+
+## Changelog
+
+### `0.1.2`
+
+- Add Kaoticon branding header, tool reference table, npm keywords, and release notes on the package page.
+
+### `0.1.0`
+
+- Initial release of the `@kaoticon/mcp` stdio bridge supporting OAuth 2.1 + Passkey sign-in (`PKCE` + `CIMD` / `DCR`) and static `KAOTICON_API_KEY` authentication for Lintel, QLens, and Portico tools.

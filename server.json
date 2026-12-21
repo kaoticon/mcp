@@ -3,7 +3,7 @@
   "name": "com.kaoticon/mcp",
   "title": "Kaoticon MCP",
   "description": "Cryptographic readiness, PQC compliance (QLens, Lintel), and TLS endpoint audits (Portico) for AI coding agents.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "websiteUrl": "https://kaoticon.com/products/lintel/",
   "remotes": [
     {
@@ -15,7 +15,7 @@
     {
       "registryType": "npm",
       "identifier": "@kaoticon/mcp",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },

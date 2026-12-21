@@ -1,12 +1,24 @@
 {
   "name": "@kaoticon/mcp",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
   "private": false,
   "description": "Kaoticon MCP stdio bridge for Lintel, QLens, and Portico",
   "homepage": "https://kaoticon.com/products/lintel/",
   "mcpName": "com.kaoticon/mcp",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pqc",
+    "post-quantum",
+    "cryptography",
+    "qlens",
+    "lintel",
+    "portico",
+    "security",
+    "kaoticon"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kaoticon/mcp.git"
